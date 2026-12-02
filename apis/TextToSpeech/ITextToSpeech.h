@@ -424,6 +424,18 @@ struct EXTERNAL ITextToSpeech : virtual public Core::IUnknown {
      * @text setDeviceConfiguration
      */
     virtual Core::hresult SetDeviceConfiguration(const DeviceConfiguration& config) = 0;
+
+    /**
+     * @brief Set provider specific configuration.
+     * @details Provider specific JSON configuration passed directly to the
+     * underlying TTS provider implementation.
+     * @param providerConfig Provider specific configuration string.
+     * @retval Core::ERROR_NONE Configuration applied successfully.
+     * @retval Core::ERROR_GENERAL Configuration failed.
+     * @retval Core::ERROR_NOT_SUPPORTED Provider configuration is not supported.
+     * @text setProviderConfiguration
+     */
+    virtual Core::hresult SetProviderConfiguration(const string& providerConfig) = 0;
 };
 
 } // namespace Exchange
