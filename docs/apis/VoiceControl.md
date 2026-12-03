@@ -596,8 +596,8 @@ None
 | params?.audio_file | string | <sup>(optional)</sup>The full path to the audio file to be sent to the voice server (for ptt_audio_file and mic_audio_file request types)  |
 | params?.audio_format | string | <sup>(optional)</sup>The audio format of audioFile  |
 | params?.name | string | <sup>(optional)</sup>A friendly name for the simulated session  |
-| params?.macAddr | string | <sup>(optional)</sup>The MAC address of the device  for ptt_listen request type |
-| params?.audioDuration | integer | <sup>(optional)</sup>The maximum duration of the audio stream in milliseconds e.g. 5000 for ptt_listen request type |
+| params?.macAddr | string | <sup>(optional)</sup>The MAC address of the device (for ptt_listen request type)  |
+| params?.audioDuration | integer | <sup>(optional)</sup>The maximum duration of the audio stream in milliseconds, 1 to 30000 (for ptt_listen request type)  |
 ### Results
 | Name | Type | Description |
 | :-------- | :-------- | :-------- |
@@ -622,7 +622,7 @@ None
         "audio_format": "pcm",
         "name": "Test",
         "macAddr": "00:11:22:33:44:55",
-        "audioDuration": 0
+        "audioDuration": 5000
     }
 }
 ```
@@ -631,7 +631,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 8, "method": "org.rdk.VoiceControl.voiceSessionRequest", "params": {"type": "ptt_transcription", "transcription": "comedy movies", "audio_file": "/tmp/audio.wav", "audio_format": "pcm", "name": "Test", "macAddr": "00:11:22:33:44:55", "audioDuration": 0}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 8, "method": "org.rdk.VoiceControl.voiceSessionRequest", "params": {"type": "ptt_transcription", "transcription": "comedy movies", "audio_file": "/tmp/audio.wav", "audio_format": "pcm", "name": "Test", "macAddr": "00:11:22:33:44:55", "audioDuration": 5000}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
