@@ -209,8 +209,17 @@ namespace Exchange {
         // @text listPackages
         virtual Core::hresult ListPackages(IPackageIterator*& packages /* @out */) = 0;
 
-        // @brief Return the package runtime configuration as an opaque serialized JSON string
-        // @details envVariables, logLevels, and fkpsFiles are JSON arrays of strings rather than strings containing serialized JSON arrays
+        // @brief Check whether the package's required runtime is installed.
+        // @text hasRequiredRuntime
+        // @param packageId: Package Id
+        // @param version: Package version
+        // @param runtimeInstalled: Whether the required runtime is installed
+        virtual Core::hresult HasRequiredRuntime(
+            const string &packageId,
+            const string &version,
+            bool &runtimeInstalled /* @out */) = 0;
+
+        // @brief Config
         // @text config
         // @param packageId: Package Id
         // @param version: Version
