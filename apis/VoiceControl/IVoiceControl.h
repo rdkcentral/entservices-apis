@@ -196,8 +196,8 @@ namespace WPEFramework {
             // @param audioFile(optional): The full path to the audio file to be sent to the voice server (for ptt_audio_file and mic_audio_file request types) e.g. "/tmp/audio.wav"
             // @param audioFormat(optional): The audio format of audioFile e.g. "pcm"
             // @param name(optional): A friendly name for the simulated session e.g. "Test"
-            // @param macAddr(optional): The MAC address of the device e.g. "00:11:22:33:44:55" for ptt_listen request type
-            // @param audioDuration(optional): The maximum duration of the audio stream in milliseconds e.g. 5000 for ptt_listen request type
+            // @param macAddr(optional): The MAC address of the device (for ptt_listen request type) e.g. "00:11:22:33:44:55"
+            // @param audioDuration(optional): The maximum duration of the audio stream in milliseconds, 1 to 30000 (for ptt_listen request type) ex: 5000
             // @param success: Whether the request succeeded
             // @param sessionId: The identifier of the created voice session, present only when success is true e.g. "83d7747d-e02f-42f8-bdc3-bc8f510605c6"
             // @retval ErrorCode::NONE: Voice session requested successfully.
