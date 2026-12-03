@@ -22,8 +22,8 @@ namespace Exchange {
         // @param appSessionId: App session ID
         // @param appUserSessionId: App user session ID
         // @param entityId: Content entity ID; empty when unknown
-        // @param playbackSessionId: Playback session ID used to correlate with the Rialto pipeline; empty when the app supplies none (SQoEEE then correlates by appId)
-        // @param timestampMs: Event time in Unix epoch milliseconds; 0 means not supplied and SQoEEE assigns the receipt time
+        // @param playbackSessionId: Optional playback session ID used to correlate with the Rialto pipeline; when omitted SQoEEE correlates by appId
+        // @param timestampMs: Optional event time in Unix epoch milliseconds; when omitted SQoEEE assigns the receipt time
         // @example appId: "com.example.app"
         // @example playbackSessionId: "6f1c1f3e-2b7a-4c4b-9f3e-1d2c3b4a5f60"
         // @example timestampMs: 1764752400000
@@ -35,8 +35,8 @@ namespace Exchange {
             const string& appSessionId,
             const string& appUserSessionId,
             const string& entityId,
-            const string& playbackSessionId,
-            const uint64_t timestampMs) = 0;
+            const Core::OptionalType<string>& playbackSessionId,
+            const Core::OptionalType<uint64_t>& timestampMs) = 0;
 
         // @alt notifyInAppMedia
         // @brief Notify a Firebolt Metrics media event
@@ -45,8 +45,8 @@ namespace Exchange {
         // @param appSessionId: App session ID
         // @param appUserSessionId: App user session ID
         // @param entityId: Content entity ID; empty when unknown
-        // @param playbackSessionId: Playback session ID used to correlate with the Rialto pipeline; empty when the app supplies none (SQoEEE then correlates by appId)
-        // @param timestampMs: Event time in Unix epoch milliseconds; 0 means not supplied and SQoEEE assigns the receipt time
+        // @param playbackSessionId: Optional playback session ID used to correlate with the Rialto pipeline; when omitted SQoEEE correlates by appId
+        // @param timestampMs: Optional event time in Unix epoch milliseconds; when omitted SQoEEE assigns the receipt time
         // @param mediaEventName: Firebolt method name: mediaLoadStart, mediaPlay, mediaPlaying, mediaPause, mediaWaiting, mediaSeeking, mediaSeeked or mediaEnded
         // @param mediaPosSeconds: Playback position or seek target in seconds (0 to 86400)
         // @param playbackRate: New playback rate
@@ -63,8 +63,8 @@ namespace Exchange {
             const string& appSessionId,
             const string& appUserSessionId,
             const string& entityId,
-            const string& playbackSessionId,
-            const uint64_t timestampMs,
+            const Core::OptionalType<string>& playbackSessionId,
+            const Core::OptionalType<uint64_t>& timestampMs,
             const string& mediaEventName,
             const Core::OptionalType<uint32_t>& mediaPosSeconds,
             const Core::OptionalType<double>& playbackRate,
@@ -80,8 +80,8 @@ namespace Exchange {
         // @param appSessionId: App session ID
         // @param appUserSessionId: App user session ID
         // @param entityId: Content entity ID; empty when unknown
-        // @param playbackSessionId: Playback session ID used to correlate with the Rialto pipeline; empty when the app supplies none (SQoEEE then correlates by appId)
-        // @param timestampMs: Event time in Unix epoch milliseconds; 0 means not supplied and SQoEEE assigns the receipt time
+        // @param playbackSessionId: Optional playback session ID used to correlate with the Rialto pipeline; when omitted SQoEEE correlates by appId
+        // @param timestampMs: Optional event time in Unix epoch milliseconds; when omitted SQoEEE assigns the receipt time
         // @retval Core::ERROR_NONE: Input was accepted
         // @retval Core::ERROR_GENERAL: Input was rejected as malformed, stale, uncorrelated or over capacity
         virtual Core::hresult NotifyInAppContentStop(
@@ -90,13 +90,13 @@ namespace Exchange {
             const string& appSessionId,
             const string& appUserSessionId,
             const string& entityId,
-            const string& playbackSessionId,
-            const uint64_t timestampMs) = 0;
+            const Core::OptionalType<string>& playbackSessionId,
+            const Core::OptionalType<uint64_t>& timestampMs) = 0;
 
         // @alt notifyMediaPipelineCreate
         // @brief Notify that Rialto created a media pipeline
         // @param appId: Durable app ID
-        // @param playbackSessionId: Playback session ID supplied with the pipeline; empty when none was supplied (SQoEEE then correlates by appId)
+        // @param playbackSessionId: Optional playback session ID supplied with the pipeline; when omitted SQoEEE correlates by appId
         // @param pipelineId: Rialto pipeline identity
         // @param sourceId: Rialto source identity
         // @param resolution: Video resolution, for example 1920x1080; empty when unknown
@@ -110,7 +110,7 @@ namespace Exchange {
         // @retval Core::ERROR_GENERAL: Input was rejected as malformed, stale, uncorrelated or over capacity
         virtual Core::hresult NotifyMediaPipelineCreate(
             const string& appId,
-            const string& playbackSessionId,
+            const Core::OptionalType<string>& playbackSessionId,
             const string& pipelineId,
             const string& sourceId,
             const string& resolution,
@@ -122,7 +122,7 @@ namespace Exchange {
         // @alt notifyMediaPipelineStateChange
         // @brief Notify a Rialto media pipeline playback state change
         // @param appId: Durable app ID
-        // @param playbackSessionId: Playback session ID
+        // @param playbackSessionId: Optional playback session ID; when omitted SQoEEE correlates by appId
         // @param pipelineId: Rialto pipeline identity
         // @param sourceId: Rialto source identity
         // @param mediaPipelineState: UNKNOWN, IDLE, PLAYING, PAUSED, STOPPED, END_OF_STREAM, FAILURE, SEEKING or SEEK_DONE
@@ -132,7 +132,7 @@ namespace Exchange {
         // @retval Core::ERROR_GENERAL: Input was rejected as malformed, stale, uncorrelated or over capacity
         virtual Core::hresult NotifyMediaPipelineStateChange(
             const string& appId,
-            const string& playbackSessionId,
+            const Core::OptionalType<string>& playbackSessionId,
             const string& pipelineId,
             const string& sourceId,
             const string& mediaPipelineState,
@@ -141,7 +141,7 @@ namespace Exchange {
         // @alt notifyCurrentPresentationTimeUpdate
         // @brief Notify the current presentation time of a Rialto media pipeline
         // @param appId: Durable app ID
-        // @param playbackSessionId: Playback session ID
+        // @param playbackSessionId: Optional playback session ID; when omitted SQoEEE correlates by appId
         // @param pipelineId: Rialto pipeline identity
         // @param sourceId: Rialto source identity
         // @param currentPresentationTimeMs: Current presentation time in milliseconds
@@ -150,7 +150,7 @@ namespace Exchange {
         // @retval Core::ERROR_GENERAL: Input was rejected as malformed, stale, uncorrelated or over capacity
         virtual Core::hresult NotifyCurrentPresentationTimeUpdate(
             const string& appId,
-            const string& playbackSessionId,
+            const Core::OptionalType<string>& playbackSessionId,
             const string& pipelineId,
             const string& sourceId,
             const uint64_t currentPresentationTimeMs,
@@ -159,7 +159,7 @@ namespace Exchange {
         // @alt notifyMediaPipelinePlaybackRate
         // @brief Notify the playback rate of a Rialto media pipeline
         // @param appId: Durable app ID
-        // @param playbackSessionId: Playback session ID
+        // @param playbackSessionId: Optional playback session ID; when omitted SQoEEE correlates by appId
         // @param pipelineId: Rialto pipeline identity
         // @param sourceId: Rialto source identity
         // @param playbackRate: Playback rate
@@ -168,7 +168,7 @@ namespace Exchange {
         // @retval Core::ERROR_GENERAL: Input was rejected as malformed, stale, uncorrelated or over capacity
         virtual Core::hresult NotifyMediaPipelinePlaybackRate(
             const string& appId,
-            const string& playbackSessionId,
+            const Core::OptionalType<string>& playbackSessionId,
             const string& pipelineId,
             const string& sourceId,
             const double playbackRate,
@@ -177,7 +177,7 @@ namespace Exchange {
         // @alt notifyFirstFrameReceived
         // @brief Notify that a Rialto media pipeline presented its first frame
         // @param appId: Durable app ID
-        // @param playbackSessionId: Playback session ID
+        // @param playbackSessionId: Optional playback session ID; when omitted SQoEEE correlates by appId
         // @param pipelineId: Rialto pipeline identity
         // @param sourceId: Rialto source identity
         // @param timestampMs: Event time in Unix epoch milliseconds
@@ -185,7 +185,7 @@ namespace Exchange {
         // @retval Core::ERROR_GENERAL: Input was rejected as malformed, stale, uncorrelated or over capacity
         virtual Core::hresult NotifyFirstFrameReceived(
             const string& appId,
-            const string& playbackSessionId,
+            const Core::OptionalType<string>& playbackSessionId,
             const string& pipelineId,
             const string& sourceId,
             const uint64_t timestampMs) = 0;
@@ -193,7 +193,7 @@ namespace Exchange {
         // @alt notifyMediaPipelineMetricEvent
         // @brief Notify a Rialto media pipeline metric event
         // @param appId: Durable app ID
-        // @param playbackSessionId: Playback session ID
+        // @param playbackSessionId: Optional playback session ID; when omitted SQoEEE correlates by appId
         // @param pipelineId: Rialto pipeline identity
         // @param sourceId: Rialto source identity
         // @param type: VIDEO_FRAME_DROP, AUDIO_FRAME_DROP, VIDEO_FRAME_REPEAT, AUDIO_GAP, VIDEO_DECODE_ERROR, AUDIO_DECODE_ERROR or BUFFER_UNDERFLOW
@@ -208,7 +208,7 @@ namespace Exchange {
         // @retval Core::ERROR_GENERAL: Input was rejected as malformed, stale, uncorrelated or over capacity
         virtual Core::hresult NotifyMediaPipelineMetricEvent(
             const string& appId,
-            const string& playbackSessionId,
+            const Core::OptionalType<string>& playbackSessionId,
             const string& pipelineId,
             const string& sourceId,
             const string& type,
@@ -221,7 +221,7 @@ namespace Exchange {
         // @alt notifyMediaPipelineDestroy
         // @brief Notify that Rialto destroyed a media pipeline
         // @param appId: Durable app ID
-        // @param playbackSessionId: Playback session ID
+        // @param playbackSessionId: Optional playback session ID; when omitted SQoEEE correlates by appId
         // @param pipelineId: Rialto pipeline identity
         // @param sourceId: Rialto source identity
         // @param timestampMs: Event time in Unix epoch milliseconds
@@ -229,7 +229,7 @@ namespace Exchange {
         // @retval Core::ERROR_GENERAL: Input was rejected as malformed, stale, uncorrelated or over capacity
         virtual Core::hresult NotifyMediaPipelineDestroy(
             const string& appId,
-            const string& playbackSessionId,
+            const Core::OptionalType<string>& playbackSessionId,
             const string& pipelineId,
             const string& sourceId,
             const uint64_t timestampMs) = 0;
