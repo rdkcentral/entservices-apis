@@ -56,7 +56,7 @@ The following methods are provided by the ISqoeee Interface:
 | :-------- | :-------- |
 | [getDiagnostics](#getDiagnostics) | Get SQoEEE input, report and sink diagnostics counters |
 | [notifyCurrentPresentationTimeUpdate](#notifyCurrentPresentationTimeUpdate) | Notify the current presentation time of a Rialto media pipeline |
-| [notifyFirstFramePresented](#notifyFirstFramePresented) | Notify that a Rialto media pipeline presented its first frame |
+| [notifyFirstFrameReceived](#notifyFirstFrameReceived) | Notify that a Rialto media pipeline presented its first frame |
 | [notifyInAppContentStart](#notifyInAppContentStart) | Notify that an application started content playback (Firebolt Metrics.startContent) |
 | [notifyInAppContentStop](#notifyInAppContentStop) | Notify that an application stopped content playback (Firebolt Metrics.stopContent) |
 | [notifyInAppMedia](#notifyInAppMedia) | Notify a Firebolt Metrics media event |
@@ -162,7 +162,7 @@ None
 | :-------- | :-------- | :-------- |
 | params | object |  |
 | params.appId | string | Durable app ID |
-| params.playbackSessionId | string | Playback session ID |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID; when omitted SQoEEE correlates by appId |
 | params.pipelineId | string | Rialto pipeline identity |
 | params.sourceId | string | Rialto source identity |
 | params.currentPresentationTimeMs | integer | Current presentation time in milliseconds |
@@ -225,8 +225,8 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 1, "m
 }
 ```
 
-<a id="notifyFirstFramePresented"></a>
-## *notifyFirstFramePresented*
+<a id="notifyFirstFrameReceived"></a>
+## *notifyFirstFrameReceived*
 
 Notify that a Rialto media pipeline presented its first frame
 
@@ -237,7 +237,7 @@ None
 | :-------- | :-------- | :-------- |
 | params | object |  |
 | params.appId | string | Durable app ID |
-| params.playbackSessionId | string | Playback session ID |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID; when omitted SQoEEE correlates by appId |
 | params.pipelineId | string | Rialto pipeline identity |
 | params.sourceId | string | Rialto source identity |
 | params.timestampMs | integer | Event time in Unix epoch milliseconds |
@@ -255,7 +255,7 @@ None
 {
     "jsonrpc": "2.0",
     "id": 2,
-    "method": "org.rdk.Sqoeee.notifyFirstFramePresented",
+    "method": "org.rdk.Sqoeee.notifyFirstFrameReceived",
     "params": {
         "appId": "com.example.app",
         "playbackSessionId": "6f1c1f3e-2b7a-4c4b-9f3e-1d2c3b4a5f60",
@@ -270,7 +270,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "method": "org.rdk.Sqoeee.notifyFirstFramePresented", "params": {"appId": "com.example.app", "playbackSessionId": "6f1c1f3e-2b7a-4c4b-9f3e-1d2c3b4a5f60", "pipelineId": "pipeline-1", "sourceId": "rialto", "timestampMs": 1764752400000}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "method": "org.rdk.Sqoeee.notifyFirstFrameReceived", "params": {"appId": "com.example.app", "playbackSessionId": "6f1c1f3e-2b7a-4c4b-9f3e-1d2c3b4a5f60", "pipelineId": "pipeline-1", "sourceId": "rialto", "timestampMs": 1764752400000}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -314,8 +314,8 @@ None
 | params.appSessionId | string | App session ID |
 | params.appUserSessionId | string | App user session ID |
 | params.entityId | string | Content entity ID; empty when unknown |
-| params.playbackSessionId | string | Playback session ID used to correlate with the Rialto pipeline |
-| params.timestampMs | integer | Event time in Unix epoch milliseconds |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID used to correlate with the Rialto pipeline; when omitted SQoEEE correlates by appId |
+| params?.timestampMs | integer | <sup>(optional)</sup>Optional event time in Unix epoch milliseconds; when omitted SQoEEE assigns the receipt time |
 ### Results
 | Name | Type | Description |
 | :-------- | :-------- | :-------- |
@@ -391,8 +391,8 @@ None
 | params.appSessionId | string | App session ID |
 | params.appUserSessionId | string | App user session ID |
 | params.entityId | string | Content entity ID; empty when unknown |
-| params.playbackSessionId | string | Playback session ID used to correlate with the Rialto pipeline |
-| params.timestampMs | integer | Event time in Unix epoch milliseconds |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID used to correlate with the Rialto pipeline; when omitted SQoEEE correlates by appId |
+| params?.timestampMs | integer | <sup>(optional)</sup>Optional event time in Unix epoch milliseconds; when omitted SQoEEE assigns the receipt time |
 ### Results
 | Name | Type | Description |
 | :-------- | :-------- | :-------- |
@@ -468,8 +468,8 @@ None
 | params.appSessionId | string | App session ID |
 | params.appUserSessionId | string | App user session ID |
 | params.entityId | string | Content entity ID; empty when unknown |
-| params.playbackSessionId | string | Playback session ID used to correlate with the Rialto pipeline |
-| params.timestampMs | integer | Event time in Unix epoch milliseconds |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID used to correlate with the Rialto pipeline; when omitted SQoEEE correlates by appId |
+| params?.timestampMs | integer | <sup>(optional)</sup>Optional event time in Unix epoch milliseconds; when omitted SQoEEE assigns the receipt time |
 | params.mediaEventName | string | Firebolt method name: mediaLoadStart, mediaPlay, mediaPlaying, mediaPause, mediaWaiting, mediaSeeking, mediaSeeked or mediaEnded |
 | params?.mediaPosSeconds | integer | <sup>(optional)</sup>Playback position or seek target in seconds (0 to 86400) |
 | params?.playbackRate | double | <sup>(optional)</sup>New playback rate |
@@ -555,7 +555,7 @@ None
 | :-------- | :-------- | :-------- |
 | params | object |  |
 | params.appId | string | Durable app ID |
-| params.playbackSessionId | string | Playback session ID supplied by the app or generated by Rialto |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID supplied with the pipeline; when omitted SQoEEE correlates by appId |
 | params.pipelineId | string | Rialto pipeline identity |
 | params.sourceId | string | Rialto source identity |
 | params.resolution | string | Video resolution, for example 1920x1080; empty when unknown |
@@ -636,7 +636,7 @@ None
 | :-------- | :-------- | :-------- |
 | params | object |  |
 | params.appId | string | Durable app ID |
-| params.playbackSessionId | string | Playback session ID |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID; when omitted SQoEEE correlates by appId |
 | params.pipelineId | string | Rialto pipeline identity |
 | params.sourceId | string | Rialto source identity |
 | params.timestampMs | integer | Event time in Unix epoch milliseconds |
@@ -709,7 +709,7 @@ None
 | :-------- | :-------- | :-------- |
 | params | object |  |
 | params.appId | string | Durable app ID |
-| params.playbackSessionId | string | Playback session ID |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID; when omitted SQoEEE correlates by appId |
 | params.pipelineId | string | Rialto pipeline identity |
 | params.sourceId | string | Rialto source identity |
 | params.type | string | VIDEO_FRAME_DROP, AUDIO_FRAME_DROP, VIDEO_FRAME_REPEAT, AUDIO_GAP, VIDEO_DECODE_ERROR, AUDIO_DECODE_ERROR or BUFFER_UNDERFLOW |
@@ -792,7 +792,7 @@ None
 | :-------- | :-------- | :-------- |
 | params | object |  |
 | params.appId | string | Durable app ID |
-| params.playbackSessionId | string | Playback session ID |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID; when omitted SQoEEE correlates by appId |
 | params.pipelineId | string | Rialto pipeline identity |
 | params.sourceId | string | Rialto source identity |
 | params.playbackRate | double | Playback rate |
@@ -867,10 +867,10 @@ None
 | :-------- | :-------- | :-------- |
 | params | object |  |
 | params.appId | string | Durable app ID |
-| params.playbackSessionId | string | Playback session ID |
+| params?.playbackSessionId | string | <sup>(optional)</sup>Optional playback session ID; when omitted SQoEEE correlates by appId |
 | params.pipelineId | string | Rialto pipeline identity |
 | params.sourceId | string | Rialto source identity |
-| params.mediaPipelineState | string | UNKNOWN, IDLE, PLAYING, PAUSED, STOPPED, END_OF_STREAM, FAILURE, PREROLLING, DISCARDING, DISCARD_DONE or FLUSHING |
+| params.mediaPipelineState | string | UNKNOWN, IDLE, PLAYING, PAUSED, STOPPED, END_OF_STREAM, FAILURE, SEEKING or SEEK_DONE |
 | params.timestampMs | integer | Event time in Unix epoch milliseconds |
 ### Results
 | Name | Type | Description |
