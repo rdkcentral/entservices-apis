@@ -314,7 +314,7 @@ namespace Exchange {
             bool &locked /* @out */
             ) = 0;
     };
-    // @json 1.0.0 @text:keep
+    // @json 2.0.0 @text:keep
     struct EXTERNAL IAppPackageManagerConfig : virtual public Core::IUnknown {
         enum { ID = ID_APP_PACKAGE_MANAGER_CONFIG };
 
