@@ -32,7 +32,7 @@
 #include <plugins/IShell.h>
 #include <plugins/IStateControl.h>
 
-#if (THUNDER_VERSION < 5)
+#if !defined(NO_THUNDER_NAMESPACE_DEFINE) && !defined(Thunder) && (THUNDER_VERSION < 5)
 #define Thunder WPEFramework
 #endif
 
