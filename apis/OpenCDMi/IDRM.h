@@ -3,6 +3,7 @@
  * following copyright and licenses apply:
  *
  * Copyright 2021 Metrological
+ * Copyright 2026 Liberty Global Service B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -286,9 +287,6 @@ public:
 
     // Get stream type
     virtual MediaType GetMediaType() const = 0;
-
-    // Deprecated method for backwards compatibility. 
-    virtual uint8_t InitLength() const = 0;
 };
 
 // IMediaKeySessionCallback defines the callback interface to receive
@@ -386,7 +384,7 @@ PUSH_WARNING(DISABLE_WARNING_DEPRECATED_USE)
                 inData, inDataLength,
                 outDataLength, outData,
                 sampleInfo->keyIdLength, sampleInfo->keyId,
-                properties->InitLength()));
+                0));
 POP_WARNING()
     }
 
@@ -503,7 +501,7 @@ public:
     IMediaKeysExt(void) = default;
     virtual ~IMediaKeysExt(void) = default;
 
-    virtual uint64_t GetDrmSystemTime() const = 0;
+    virtual uint64_t GetDrmSystemTime(const std::string& keySystem) const = 0;
 
     virtual std::string GetVersionExt() const = 0;
 
@@ -516,12 +514,14 @@ public:
     virtual uint32_t ResetSecureStops() = 0;
 
     virtual CDMi_RESULT GetSecureStopIds(
+        const std::string& keySystem,
         uint8_t ids[],
         uint16_t idsLength,
         uint32_t& count)
         = 0;
 
     virtual CDMi_RESULT GetSecureStop(
+        const std::string& keySystem,
         const uint8_t sessionID[],
         uint32_t sessionIDLength,
         uint8_t* rawData,
@@ -529,6 +529,7 @@ public:
         = 0;
 
     virtual CDMi_RESULT CommitSecureStop(
+        const std::string& keySystem,
         const uint8_t sessionID[],
         uint32_t sessionIDLength,
         const uint8_t serverResponse[],
@@ -537,7 +538,7 @@ public:
 
     virtual CDMi_RESULT DeleteKeyStore() = 0;
 
-    virtual CDMi_RESULT DeleteSecureStore() = 0;
+    virtual CDMi_RESULT DeleteSecureStore(const std::string& keySystem) = 0;
 
     virtual CDMi_RESULT GetKeyStoreHash(
         uint8_t secureStoreHash[],
@@ -545,6 +546,7 @@ public:
         = 0;
 
     virtual CDMi_RESULT GetSecureStoreHash(
+        const std::string& keySystem,
         uint8_t secureStoreHash[],
         uint32_t secureStoreHashLength)
         = 0;
