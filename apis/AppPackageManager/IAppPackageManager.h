@@ -246,6 +246,20 @@ namespace Exchange {
         // @retval Core::ERROR_INVALID_SIGNATURE: File locator is empty
         // @retval Core::ERROR_GENERAL: Package metadata or runtime configuration could not be retrieved
         virtual Core::hresult GetConfigForPackage(const string &fileLocator, string& id /* @out */, string &version /* @out */, string& config /* @out @opaque */) = 0;
+
+        // @brief Return the resolved package dependencies required by the installed version of a package
+        // @details The installed version is resolved by the package manager. The widget backend returns its runtime package when required. Built-in runtimes need no package. RALF dependency discovery is not supported. Success returns a valid iterator, which may be empty; failure returns no iterator.
+        // @text getPackagesRequired
+        // @param packageId: Installed package ID
+        // @param requiredPackages: Dependency packages with their resolved versions and INSTALLED states, excluding the requested package
+        // @example requiredPackages: [{"packageId":"CobaltRuntime","version":"2.0","state":"INSTALLED","digest":"","sizeKb":0,"packageType":"runtime"}]
+        // @retval Core::ERROR_NONE: All required packages are available, or no package dependencies are required
+        // @retval Core::ERROR_INVALID_PARAMETER: Package ID is empty or was not found
+        // @retval Core::ERROR_UNAVAILABLE: Package cache is not initialized
+        // @retval Core::ERROR_GENERAL: The requested package or a dependency is not installed, dependency discovery failed, or the iterator could not be created
+        virtual Core::hresult GetPackagesRequired(
+            const string &packageId,
+            IPackageIterator*& requiredPackages /* @out @text packages */) = 0;
    };
 
 

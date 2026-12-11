@@ -516,6 +516,7 @@ The following methods are provided by the IPackageInstaller Interface:
 | [install](#install) | Install |
 | [listPackages](#listPackages) | ListPackages |
 | [packageState](#packageState) | PackageState |
+| [packagesRequired](#packagesRequired) | Return the resolved package dependencies required by an installed package version |
 | [uninstall](#uninstall) | Uninstall |
 
 <a id="config"></a>
@@ -866,6 +867,103 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 14, "
 }
 ```
 
+<a id="packagesRequired"></a>
+## *packagesRequired*
+
+The widget backend returns its runtime package when required. Built-in runtimes need no package. RALF dependency discovery is not supported. Success returns a valid iterator, which may be empty; failure returns no iterator.
+
+### Events Triggered
+None
+### Parameters
+| Name | Type | Description |
+| :-------- | :-------- | :-------- |
+| params | object |  |
+| params.packageId | string | Installed package ID |
+| params.version | string | Exact installed package version |
+### Results
+| Name | Type | Description |
+| :-------- | :-------- | :-------- |
+| result | object |  |
+| result.packages | array | Dependency packages with their resolved versions and INSTALLED states, excluding the requested package |
+| result.packages[#].packageId | string |  |
+| result.packages[#].version | string |  |
+| result.packages[#].state | string | Possible values: INSTALLING, INSTALLATION_BLOCKED, INSTALL_FAILURE, INSTALLED, UNINSTALLING, UNINSTALL_BLOCKED, UNINSTALL_FAILURE, UNINSTALLED |
+| result.packages[#].digest | string |  |
+| result.packages[#].sizeKb | integer |  |
+| result.packages[#].packageType | string | Type of the package as defined by the OCI package spec (e.g. base, runtime, application, service, resource) |
+
+### Examples
+
+
+#### Request
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 15,
+    "method": "org.rdk.AppPackageManager.packagesRequired",
+    "params": {
+        "packageId": "",
+        "version": ""
+    }
+}
+```
+
+
+#### CURL Command
+
+```curl
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 15, "method": "org.rdk.AppPackageManager.packagesRequired", "params": {"packageId": "", "version": ""}}' http://127.0.0.1:9998/jsonrpc
+```
+
+
+#### Response
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 15,
+    "result": [
+        {
+            "packageId": "CobaltRuntime",
+            "version": "2.0",
+            "state": "INSTALLED",
+            "digest": "",
+            "sizeKb": 0,
+            "packageType": "runtime"
+        }
+    ]
+}
+```
+
+
+#### Error Response (Core::ERROR_UNAVAILABLE)
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 15,
+    "error": {
+        "code": 2,
+        "message": "Package cache is not initialized"
+    }
+}
+```
+
+
+#### Error Response (Core::ERROR_GENERAL)
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 15,
+    "error": {
+        "code": 1,
+        "message": "The requested package or a dependency is not installed, dependency discovery failed, or the iterator could not be created"
+    }
+}
+```
+
 <a id="uninstall"></a>
 ## *uninstall*
 
@@ -892,7 +990,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 15,
+    "id": 16,
     "method": "org.rdk.AppPackageManager.uninstall",
     "params": {
         "packageId": ""
@@ -904,7 +1002,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 15, "method": "org.rdk.AppPackageManager.uninstall", "params": {"packageId": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 16, "method": "org.rdk.AppPackageManager.uninstall", "params": {"packageId": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -913,7 +1011,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 15, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 15,
+    "id": 16,
     "result": {
         "errorReason": ""
     }
