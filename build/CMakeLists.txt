@@ -72,10 +72,13 @@ set_target_properties(${Target} PROPERTIES
         PUBLIC_HEADER "${PUBLIC_HEADERS}" # specify the public headers
         )
 
-target_include_directories(${Target} PRIVATE
-                                $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../apis>
-                                $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-                                $<INSTALL_INTERFACE:include/${NAMESPACE}>)
+target_include_directories(${Target}
+    PRIVATE
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../apis>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+    INTERFACE
+        $<INSTALL_INTERFACE:include/${NAMESPACE}>
+)
 install(
         TARGETS ${Target} EXPORT ${Target}Targets  # for downstream dependencies
         ARCHIVE DESTINATION lib/ COMPONENT libs      # static lib
