@@ -112,6 +112,13 @@ namespace WPEFramework
             // @retval Core::ERROR_NONE: The opt-out status was retrieved successfully.
             virtual Core::hresult IsOptOutTelemetry(bool& optOut /* @out @text Opt-Out*/, bool& success /* @out */) = 0;
             /**********************isOptOutTelemetry() - end*****************************************/
+
+	    /**********************configure() - start***************************************/
+            // @text configure
+            // @brief Configures telemetry privacy mode.
+            // @param privacyMode - in - Privacy mode (SHARE or DO_NOT_SHARE)
+            virtual Core::hresult Configure(const string& privacyMode) = 0;
+            /**********************configure() - end*****************************************/
         };
     } // namespace Exchange
 } // namespace WPEFramework

@@ -56,6 +56,7 @@ The following methods are provided by the ITelemetry Interface:
 | Method | Description |
 | :-------- | :-------- |
 | [abortReport](#abortReport) | Abort report upload |
+| [configure](#configure) | Configures telemetry privacy mode. |
 | [isOptOutTelemetry](#isOptOutTelemetry) | Checks the telemetry opt-out status. |
 | [logApplicationEvent](#logApplicationEvent) | Logs an application event |
 | [setOptOutTelemetry](#setOptOutTelemetry) | Sets the telemetry opt-out status. |
@@ -107,6 +108,57 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 0, "m
 }
 ```
 
+<a id="configure"></a>
+## *configure*
+
+Configures telemetry privacy mode.
+
+### Events Triggered
+None
+### Parameters
+| Name | Type | Description |
+| :-------- | :-------- | :-------- |
+| params | object |  |
+| params.privacyMode | string | Privacy mode (SHARE or DO_NOT_SHARE) |
+### Results
+| Name | Type | Description |
+| :-------- | :-------- | :-------- |
+| result | null | On success null will be returned. |
+
+### Examples
+
+
+#### Request
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "org.rdk.Telemetry.configure",
+    "params": {
+        "privacyMode": ""
+    }
+}
+```
+
+
+#### CURL Command
+
+```curl
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 1, "method": "org.rdk.Telemetry.configure", "params": {"privacyMode": ""}}' http://127.0.0.1:9998/jsonrpc
+```
+
+
+#### Response
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": null
+}
+```
+
 <a id="isOptOutTelemetry"></a>
 ## *isOptOutTelemetry*
 
@@ -131,7 +183,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 1,
+    "id": 2,
     "method": "org.rdk.Telemetry.isOptOutTelemetry"
 }
 ```
@@ -140,7 +192,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 1, "method": "org.rdk.Telemetry.isOptOutTelemetry"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "method": "org.rdk.Telemetry.isOptOutTelemetry"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -149,7 +201,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 1, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 1,
+    "id": 2,
     "result": {
         "Opt-Out": true,
         "success": true
@@ -183,7 +235,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 2,
+    "id": 3,
     "method": "org.rdk.Telemetry.logApplicationEvent",
     "params": {
         "eventName": "UserLogin",
@@ -196,7 +248,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "method": "org.rdk.Telemetry.logApplicationEvent", "params": {"eventName": "UserLogin", "eventValue": "Success"}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Telemetry.logApplicationEvent", "params": {"eventName": "UserLogin", "eventValue": "Success"}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -205,7 +257,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 2,
+    "id": 3,
     "result": null
 }
 ```
@@ -236,7 +288,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 3,
+    "id": 4,
     "method": "org.rdk.Telemetry.setOptOutTelemetry",
     "params": {
         "Opt-Out": true
@@ -248,7 +300,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.Telemetry.setOptOutTelemetry", "params": {"Opt-Out": true}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "method": "org.rdk.Telemetry.setOptOutTelemetry", "params": {"Opt-Out": true}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -257,7 +309,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 3,
+    "id": 4,
     "result": {
         "success": true
     }
@@ -289,7 +341,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 4,
+    "id": 5,
     "method": "org.rdk.Telemetry.setReportProfileStatus",
     "params": {
         "status": "enabled"
@@ -301,7 +353,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "method": "org.rdk.Telemetry.setReportProfileStatus", "params": {"status": "enabled"}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 5, "method": "org.rdk.Telemetry.setReportProfileStatus", "params": {"status": "enabled"}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -310,7 +362,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 4,
+    "id": 5,
     "result": null
 }
 ```
@@ -337,7 +389,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 5,
+    "id": 6,
     "method": "org.rdk.Telemetry.uploadReport"
 }
 ```
@@ -346,7 +398,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 5, "method": "org.rdk.Telemetry.uploadReport"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 6, "method": "org.rdk.Telemetry.uploadReport"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -355,7 +407,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 5, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 5,
+    "id": 6,
     "result": null
 }
 ```
@@ -387,7 +439,7 @@ Invoked by the Telemetry service after a report has been uploaded. Components im
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 6,
+    "id": 7,
     "method": "org.rdk.Telemetry.onReportUpload",
     "params": {
         "telemetryUploadStatus": "success"
