@@ -183,6 +183,8 @@ namespace Exchange {
         ID_TEXT_TRACK_CAPABILITIES                   = ID_TEXT_TRACK + 5,
         ID_TEXT_TRACK_SESSION_INFO_ITERATOR          = ID_TEXT_TRACK + 6,
         ID_TEXT_TRACK_SUBTITLE_FORMAT_ITERATOR       = ID_TEXT_TRACK + 7,
+        ID_TEXT_TRACK_WEBVTT_STYLE                   = ID_TEXT_TRACK + 8,
+        ID_TEXT_TRACK_WEBVTT_STYLE_NOTIFICATION      = ID_TEXT_TRACK + 9,
 
 	ID_USB_DEVICE                                = ID_ENTOS_OFFSET + 0x1A0,
 	ID_USB_PRODUCT_INFO_ITERATOR                 = ID_USB_DEVICE + 1,
@@ -400,6 +402,12 @@ namespace Exchange {
         ID_DEVICESETTINGS_VIDEOPORT                         = ID_ENTOS_OFFSET + 0x5F0,
         ID_DEVICESETTINGS_VIDEOPORT_NOTIFICATION            = ID_DEVICESETTINGS_VIDEOPORT + 1,
         ID_DEVICESETTINGS_VIDEOPORT_RESOLUTION_ITERATOR     = ID_DEVICESETTINGS_VIDEOPORT + 2,
+
+        ID_VICTIM_SELECTOR                          = ID_ENTOS_OFFSET + 0x600,
+        ID_VICTIM_SELECTOR_NOTIFICATION             = ID_VICTIM_SELECTOR + 1,
+
+        ID_RESOURCE_MONITOR                         = ID_ENTOS_OFFSET + 0x610,
+        ID_RESOURCE_MONITOR_NOTIFICATION            = ID_RESOURCE_MONITOR + 1,
     }; // enum IDS
 
 } // namespace Exchange
