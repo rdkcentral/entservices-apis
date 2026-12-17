@@ -61,7 +61,7 @@ TO BE UPDATED!!
 
 - By default, the APIs are defined / described using header file so COMRPC is inherently supported by default (Refer entservices-apis/apis/<service name>/<servicename>.h for example)
 
-- When the implementation of a given Ent Service is expected to support JSONRPC in addition to COMRPC, then interface definition must have "@json 1.0.0" and "@text:keep" 
+- When the implementation of a given Ent Service is expected to support JSONRPC in addition to COMRPC, then interface definition must have a versioned `@json` tag (for example, `@json 1.0.0`) and "@text:keep" 
 
 - When the implementation of a given Ent Service is expected to support only JSONRPC, then use @stubgen:omit tag at struct/class to omit proxystub generation for COM-RPC support.
 
