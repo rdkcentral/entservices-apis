@@ -425,6 +425,8 @@ struct EXTERNAL ITextToSpeech : virtual public Core::IUnknown {
      */
     virtual Core::hresult SetDeviceConfiguration(const DeviceConfiguration& config) = 0;
 
+    #ifdef ENABLE_TTS_PROVIDER
+
     /**
      * @brief Set provider specific configuration.
      * @details Provider specific JSON configuration passed directly to the
@@ -436,6 +438,8 @@ struct EXTERNAL ITextToSpeech : virtual public Core::IUnknown {
      * @text setProviderConfiguration
      */
     virtual Core::hresult SetProviderConfiguration(const string& providerConfig) = 0;
+
+    #endif
 };
 
 } // namespace Exchange
