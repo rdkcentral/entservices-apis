@@ -66,6 +66,7 @@ namespace Exchange {
         };
 
         using IDeviceSettingsAudioCompressionIterator = RPC::IIteratorType<AudioCompression, ID_DEVICESETTINGS_AUDIO_COMPRESSION_ITERATOR>;
+        using IDeviceSettingsAudioConfigListIterator = RPC::IIteratorType<string, RPC::ID_STRINGITERATOR>;
 
         enum AudioFormat : uint8_t {
             AUDIO_FORMAT_NONE               = 0,
@@ -469,6 +470,39 @@ namespace Exchange {
         // @example audioLevel: 50.0
         // @retval Core::ERROR_NONE: Audio level was set successfully
         virtual Core::hresult SetAudioLevel(const int32_t handle , const float audioLevel ) = 0;
+
+	/** Set Application Audio Config */
+	// @text setApplicationAudioConfig
+        // @brief Sets an audio configuration state.
+        // @details Enables or disables the specified audio configuration based on the `enabled` parameter.
+        // @param config: Audio configuration. e.g. `CONTINUOUS_AUDIO_OUTPUT`
+        // @example config: CONTINUOUS_AUDIO_OUTPUT
+        // @param enabled: true to enable the configuration, false to disable it
+        // @example enabled: true
+        // @retval Core::ERROR_NONE on success
+        // @retval Core::ERROR_BAD_REQUEST for unsupported configuration
+        virtual Core::hresult SetApplicationAudioConfig (const std::string &audioConfig, const bool enable) =0;
+
+	/** Get Application Audio Config */
+        // @text getApplicationAudioConfig
+        // @brief Gets an audio configuration state.
+        // @details Returns whether the specified AudioConfig is currently enabled.
+        // @param config: Audio configuration. e.g. `CONTINUOUS_AUDIO_OUTPUT`
+        // @example config: CONTINUOUS_AUDIO_OUTPUT
+        // @param enabled: true if the configuration is currently enabled, false otherwise
+        // @example enabled: true
+        // @retval Core::ERROR_NONE on success
+        // @retval Core::ERROR_BAD_REQUEST for unsupported configuration
+        virtual Core::hresult GetApplicationAudioConfig (const std::string &audioConfig, bool &enable /* @out */) =0;
+
+	/** Get Application Audio Config List*/
+	// @text getSupportedAudioConfigsList
+        // @brief Returns list of supported audio configurations.
+        // @details Returns the list of audio configuration available for this device that the clients can enable or disable.
+        // @param audioConfigs: List of supported audio configurations
+        // @example audioConfigs: ["CONTINUOUS_AUDIO_OUTPUT"]
+        // @retval Core::ERROR_NONE on success
+	virtual Core::hresult GetSupportedAudioConfigsList(IDeviceSettingsAudioConfigListIterator*& audioConfigs /* @out */) const = 0;
 
         /** Get Audio Level */
         // @text getAudioLevel
