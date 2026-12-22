@@ -56,11 +56,11 @@ The following methods are provided by the IAudioOutput Interface:
 | Method | Description |
 | :-------- | :-------- |
 | [dolbyAtmosExperience](#dolbyAtmosExperience) | Returns whether Dolby Atmos Experience is currently enabled |
-| [getAudioConfig](#getAudioConfig) | Gets an audio configuration state. |
+| [getAudioConfig](#getAudioConfig) | Gets an audio configuration state |
 | [getMuted](#getMuted) | Returns the current mute status for the given audio port |
-| [getSupportedAudioConfigs](#getSupportedAudioConfigs) | Returns list of supported audio configurations. |
+| [getSupportedAudioConfigs](#getSupportedAudioConfigs) | Returns the list of supported audio configurations |
 | [getVolumeLevel](#getVolumeLevel) | Gets the volumelevel for given audioport |
-| [setAudioConfig](#setAudioConfig) | Sets an audio configuration state. |
+| [setAudioConfig](#setAudioConfig) | Sets an audio configuration state |
 | [setMuted](#setMuted) | Mutes/Unmutes the volume for given audioport |
 | [setVolumeLevel](#setVolumeLevel) | Sets the volumelevel for given audioport |
 
@@ -115,7 +115,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 0, "m
 <a id="getAudioConfig"></a>
 ## *getAudioConfig*
 
-Returns whether the specified AudioConfig is currently enabled.
+Returns whether the specified audio configuration is currently enabled. Unsupported configurations return `Core::ERROR_BAD_REQUEST`.
 
 ### Events Triggered
 None
@@ -123,7 +123,7 @@ None
 | Name | Type | Description |
 | :-------- | :-------- | :-------- |
 | params | object |  |
-| params.audioConfig | string |  |
+| params.audioConfig | string | Audio configuration (e.g. `CONTINUOUS_AUDIO_OUTPUT`) |
 ### Results
 | Name | Type | Description |
 | :-------- | :-------- | :-------- |
@@ -138,10 +138,10 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 1,
+    "id": 8,
     "method": "org.rdk.AudioOutput.getAudioConfig",
     "params": {
-        "audioConfig": ""
+        "audioConfig": "CONTINUOUS_AUDIO_OUTPUT"
     }
 }
 ```
@@ -150,7 +150,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 1, "method": "org.rdk.AudioOutput.getAudioConfig", "params": {"audioConfig": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 8, "method": "org.rdk.AudioOutput.getAudioConfig", "params": {"audioConfig": "CONTINUOUS_AUDIO_OUTPUT"}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -159,23 +159,9 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 1, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 1,
+    "id": 8,
     "result": {
         "enabled": true
-    }
-}
-```
-
-
-#### Error Response (Core::ERROR_BAD_REQUEST)
-
-```json
-{
-    "jsonrpc": "2.0",
-    "id": 1,
-    "error": {
-        "code": 240,
-        "message": "for unsupported configuration"
     }
 }
 ```
@@ -208,7 +194,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 2,
+    "id": 1,
     "method": "org.rdk.AudioOutput.getMuted",
     "params": {
         "audioPort": "SPEAKER0"
@@ -220,7 +206,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "method": "org.rdk.AudioOutput.getMuted", "params": {"audioPort": "SPEAKER0"}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 1, "method": "org.rdk.AudioOutput.getMuted", "params": {"audioPort": "SPEAKER0"}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -229,7 +215,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 2,
+    "id": 1,
     "result": {
         "affectedAudioPort": "SPEAKER0",
         "muted": true,
@@ -241,7 +227,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "m
 <a id="getSupportedAudioConfigs"></a>
 ## *getSupportedAudioConfigs*
 
-Returns the list of audio configuration available for this device that the clients can enable or disable.
+Returns the audio configurations available on this device that clients can enable or disable.
 
 ### Events Triggered
 None
@@ -262,7 +248,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 3,
+    "id": 9,
     "method": "org.rdk.AudioOutput.getSupportedAudioConfigs"
 }
 ```
@@ -271,7 +257,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AudioOutput.getSupportedAudioConfigs"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 9, "method": "org.rdk.AudioOutput.getSupportedAudioConfigs"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -280,10 +266,12 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 3,
-    "result": [
-        "CONTINUOUS_AUDIO_OUTPUT"
-    ]
+    "id": 9,
+    "result": {
+        "audioConfigs": [
+            "CONTINUOUS_AUDIO_OUTPUT"
+        ]
+    }
 }
 ```
 
@@ -315,7 +303,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 4,
+    "id": 2,
     "method": "org.rdk.AudioOutput.getVolumeLevel",
     "params": {
         "audioPort": "SPEAKER0"
@@ -327,7 +315,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "method": "org.rdk.AudioOutput.getVolumeLevel", "params": {"audioPort": "SPEAKER0"}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "method": "org.rdk.AudioOutput.getVolumeLevel", "params": {"audioPort": "SPEAKER0"}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -336,7 +324,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 4,
+    "id": 2,
     "result": {
         "affectedAudioPort": "SPEAKER0",
         "volumeLevel": 50,
@@ -348,7 +336,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "m
 <a id="setAudioConfig"></a>
 ## *setAudioConfig*
 
-Enables or disables the specified audio configuration based on the `enabled` parameter.
+Enables or disables the specified audio configuration based on the `enabled` parameter. Unsupported configurations return `Core::ERROR_BAD_REQUEST`.
 
 ### Events Triggered
 None
@@ -356,7 +344,7 @@ None
 | Name | Type | Description |
 | :-------- | :-------- | :-------- |
 | params | object |  |
-| params.audioConfig | string |  |
+| params.audioConfig | string | Audio configuration (e.g. `CONTINUOUS_AUDIO_OUTPUT`) |
 | params.enabled | bool | true to enable the configuration, false to disable it |
 ### Results
 | Name | Type | Description |
@@ -371,10 +359,10 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 5,
+    "id": 10,
     "method": "org.rdk.AudioOutput.setAudioConfig",
     "params": {
-        "audioConfig": "",
+        "audioConfig": "CONTINUOUS_AUDIO_OUTPUT",
         "enabled": true
     }
 }
@@ -384,7 +372,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 5, "method": "org.rdk.AudioOutput.setAudioConfig", "params": {"audioConfig": "", "enabled": true}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 10, "method": "org.rdk.AudioOutput.setAudioConfig", "params": {"audioConfig": "CONTINUOUS_AUDIO_OUTPUT", "enabled": true}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -393,22 +381,8 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 5, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 5,
+    "id": 10,
     "result": null
-}
-```
-
-
-#### Error Response (Core::ERROR_BAD_REQUEST)
-
-```json
-{
-    "jsonrpc": "2.0",
-    "id": 5,
-    "error": {
-        "code": 240,
-        "message": "for unsupported configuration"
-    }
 }
 ```
 
@@ -439,7 +413,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 6,
+    "id": 3,
     "method": "org.rdk.AudioOutput.setMuted",
     "params": {
         "audioPort": "SPEAKER0",
@@ -452,7 +426,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 6, "method": "org.rdk.AudioOutput.setMuted", "params": {"audioPort": "SPEAKER0", "muted": true}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.AudioOutput.setMuted", "params": {"audioPort": "SPEAKER0", "muted": true}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -461,7 +435,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 6, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 6,
+    "id": 3,
     "result": {
         "success": true
     }
@@ -495,7 +469,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 7,
+    "id": 4,
     "method": "org.rdk.AudioOutput.setVolumeLevel",
     "params": {
         "audioPort": "SPEAKER0",
@@ -508,7 +482,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 7, "method": "org.rdk.AudioOutput.setVolumeLevel", "params": {"audioPort": "SPEAKER0", "volumeLevel": 50}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "method": "org.rdk.AudioOutput.setVolumeLevel", "params": {"audioPort": "SPEAKER0", "volumeLevel": 50}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -517,7 +491,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 7, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 7,
+    "id": 4,
     "result": {
         "success": true
     }
@@ -553,7 +527,7 @@ Notifies subscribers when the Dolby Atmos Experience state changes
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 8,
+    "id": 5,
     "method": "org.rdk.AudioOutput.onDolbyAtmosExperienceChanged",
     "params": {
         "dolbyAtmosExperience": true
@@ -578,7 +552,7 @@ Notifies subscribers when the Mute status changes
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 9,
+    "id": 6,
     "method": "org.rdk.AudioOutput.onMuteStatusChanged",
     "params": {
         "audioPort": "SPEAKER0",
@@ -604,7 +578,7 @@ Notifies subscribers when the Volume Level changes
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 10,
+    "id": 7,
     "method": "org.rdk.AudioOutput.onVolumeLevelChanged",
     "params": {
         "audioPort": "SPEAKER0",
