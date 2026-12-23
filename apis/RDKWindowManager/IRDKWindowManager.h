@@ -112,6 +112,14 @@ struct EXTERNAL IRDKWindowManager : virtual public Core::IUnknown {
   // @retval Core::ERROR_GENERAL: Failed to create the display window
   virtual Core::hresult CreateDisplay(const string &clientId, const string &displayName, const uint32_t displayWidth /* @optional */, const uint32_t displayHeight /* @optional */, const bool virtualDisplay /* @optional */, const uint32_t virtualWidth /* @optional */, const uint32_t virtualHeight /* @optional */, const uint32_t ownerId /* @optional */, const uint32_t groupId /* @optional */, const bool topmost /* @optional */, const bool focus /* @optional */, const string &capabilities /* @optional */) = 0;
 
+  /** Close the display window */
+  // @json:omit
+  // @brief Close and remove the display for the specified client or app instance
+  // @param clientId: client name or application instance ID
+  // @retval Core::ERROR_NONE on success
+  // @retval Core::ERROR_GENERAL on failure
+  virtual Core::hresult CloseDisplay(const string& clientId) = 0;
+
   /** Get the list of active Apps */
   // @text getApps
   // @brief Get the list of Apps which are currently active and available
