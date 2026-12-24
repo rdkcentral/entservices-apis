@@ -493,6 +493,10 @@ public:
      {
              return CDMi_METHOD_NOT_IMPLEMENTED;
      }
+    virtual CDMi_RESULT GetLibraryVersion(uint32_t* versionOut)
+    {
+        return CDMi_METHOD_NOT_IMPLEMENTED;
+    }
 };
 
 // IMediaKeySession defines the MediaKeySessionExt interface.
