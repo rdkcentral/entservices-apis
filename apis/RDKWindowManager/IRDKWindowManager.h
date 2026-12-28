@@ -116,8 +116,8 @@ struct EXTERNAL IRDKWindowManager : virtual public Core::IUnknown {
   // @text closeDisplay
   // @brief Close and remove the display for the specified client or app instance
   // @param clientId: client name or application instance ID
-  // @retval Core::ERROR_NONE on success
-  // @retval Core::ERROR_GENERAL on failure
+  // @retval Core::ERROR_NONE: Display closed successfully
+  // @retval Core::ERROR_GENERAL: Failed to close the display
   virtual Core::hresult CloseDisplay(const string& clientId) = 0;
 
   /** Get the list of active Apps */
