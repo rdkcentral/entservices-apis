@@ -58,6 +58,7 @@ The following methods are provided by the IRDKWindowManager Interface:
 | [addKeyIntercept](#addKeyIntercept) | Registers a key intercept for a specific key code and client |
 | [addKeyIntercepts](#addKeyIntercepts) | Registers multiple key intercepts in a single operation for a specific client. |
 | [addKeyListener](#addKeyListener) | Registers listeners for specific keys. |
+| [closeDisplay](#closeDisplay) | Close and remove the display for the specified client or app instance |
 | [createDisplay](#createDisplay) | Create the display window |
 | [enableInactivityReporting](#enableInactivityReporting) | Enables the inactivity reporting |
 | [enableInputEvents](#enableInputEvents) | Enables KeyInputEvents for list of clients specified |
@@ -258,6 +259,71 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 2, "m
 }
 ```
 
+<a id="closeDisplay"></a>
+## *closeDisplay*
+
+Close and remove the display for the specified client or app instance
+
+### Events Triggered
+None
+### Parameters
+| Name | Type | Description |
+| :-------- | :-------- | :-------- |
+| params | object |  |
+| params.clientId | string | client name or application instance ID |
+### Results
+| Name | Type | Description |
+| :-------- | :-------- | :-------- |
+| result | null | On success null will be returned. |
+
+### Examples
+
+
+#### Request
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "org.rdk.RDKWindowManager.closeDisplay",
+    "params": {
+        "clientId": ""
+    }
+}
+```
+
+
+#### CURL Command
+
+```curl
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.RDKWindowManager.closeDisplay", "params": {"clientId": ""}}' http://127.0.0.1:9998/jsonrpc
+```
+
+
+#### Response
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": null
+}
+```
+
+
+#### Error Response (Core::ERROR_GENERAL)
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "error": {
+        "code": 1,
+        "message": "Failed to close the display"
+    }
+}
+```
+
 <a id="createDisplay"></a>
 ## *createDisplay*
 
@@ -294,7 +360,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 3,
+    "id": 4,
     "method": "org.rdk.RDKWindowManager.createDisplay",
     "params": {
         "clientId": "",
@@ -317,7 +383,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "method": "org.rdk.RDKWindowManager.createDisplay", "params": {"clientId": "", "displayName": "", "displayWidth": 0, "displayHeight": 0, "virtualDisplay": true, "virtualWidth": 0, "virtualHeight": 0, "ownerId": 0, "groupId": 0, "topmost": true, "focus": true, "capabilities": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "method": "org.rdk.RDKWindowManager.createDisplay", "params": {"clientId": "", "displayName": "", "displayWidth": 0, "displayHeight": 0, "virtualDisplay": true, "virtualWidth": 0, "virtualHeight": 0, "ownerId": 0, "groupId": 0, "topmost": true, "focus": true, "capabilities": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -326,7 +392,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 3,
+    "id": 4,
     "result": null
 }
 ```
@@ -337,7 +403,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 3, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 3,
+    "id": 4,
     "error": {
         "code": 1,
         "message": "Failed to create the display window"
@@ -370,7 +436,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 4,
+    "id": 5,
     "method": "org.rdk.RDKWindowManager.enableInactivityReporting",
     "params": {
         "enable": true
@@ -382,7 +448,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "method": "org.rdk.RDKWindowManager.enableInactivityReporting", "params": {"enable": true}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 5, "method": "org.rdk.RDKWindowManager.enableInactivityReporting", "params": {"enable": true}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -391,7 +457,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 4, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 4,
+    "id": 5,
     "result": null
 }
 ```
@@ -422,7 +488,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 5,
+    "id": 6,
     "method": "org.rdk.RDKWindowManager.enableInputEvents",
     "params": {
         "clients": "",
@@ -435,7 +501,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 5, "method": "org.rdk.RDKWindowManager.enableInputEvents", "params": {"clients": "", "enable": true}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 6, "method": "org.rdk.RDKWindowManager.enableInputEvents", "params": {"clients": "", "enable": true}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -444,7 +510,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 5, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 5,
+    "id": 6,
     "result": null
 }
 ```
@@ -474,7 +540,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 6,
+    "id": 7,
     "method": "org.rdk.RDKWindowManager.enableKeyRepeats",
     "params": {
         "enable": true
@@ -486,7 +552,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 6, "method": "org.rdk.RDKWindowManager.enableKeyRepeats", "params": {"enable": true}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 7, "method": "org.rdk.RDKWindowManager.enableKeyRepeats", "params": {"enable": true}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -495,7 +561,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 6, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 6,
+    "id": 7,
     "result": null
 }
 ```
@@ -526,7 +592,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 7,
+    "id": 8,
     "method": "org.rdk.RDKWindowManager.generateKey",
     "params": {
         "keys": "",
@@ -539,7 +605,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 7, "method": "org.rdk.RDKWindowManager.generateKey", "params": {"keys": "", "client": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 8, "method": "org.rdk.RDKWindowManager.generateKey", "params": {"keys": "", "client": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -548,7 +614,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 7, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 7,
+    "id": 8,
     "result": null
 }
 ```
@@ -577,7 +643,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 8,
+    "id": 9,
     "method": "org.rdk.RDKWindowManager.getApps"
 }
 ```
@@ -586,7 +652,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 8, "method": "org.rdk.RDKWindowManager.getApps"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 9, "method": "org.rdk.RDKWindowManager.getApps"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -595,7 +661,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 8, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 8,
+    "id": 9,
     "result": [
         ""
     ]
@@ -608,7 +674,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 8, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 8,
+    "id": 9,
     "error": {
         "code": 1,
         "message": "Failed to retrieve active app IDs"
@@ -645,7 +711,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 9,
+    "id": 10,
     "method": "org.rdk.RDKWindowManager.getBounds",
     "params": {
         "clientId": ""
@@ -657,7 +723,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 9, "method": "org.rdk.RDKWindowManager.getBounds", "params": {"clientId": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 10, "method": "org.rdk.RDKWindowManager.getBounds", "params": {"clientId": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -666,7 +732,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 9, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 9,
+    "id": 10,
     "result": {
         "x": 0,
         "y": 0,
@@ -682,7 +748,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 9, "m
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 9,
+    "id": 10,
     "error": {
         "code": 1,
         "message": "Failed to get bounds"
@@ -713,7 +779,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 10,
+    "id": 11,
     "method": "org.rdk.RDKWindowManager.getFocused"
 }
 ```
@@ -722,7 +788,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 10, "method": "org.rdk.RDKWindowManager.getFocused"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 11, "method": "org.rdk.RDKWindowManager.getFocused"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -731,7 +797,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 10, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 10,
+    "id": 11,
     "result": {
         "client": ""
     }
@@ -744,7 +810,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 10, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 10,
+    "id": 11,
     "error": {
         "code": 1,
         "message": "Failed to retrieve the focused application identifier"
@@ -775,7 +841,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 11,
+    "id": 12,
     "method": "org.rdk.RDKWindowManager.getKeyRepeatsEnabled"
 }
 ```
@@ -784,7 +850,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 11, "method": "org.rdk.RDKWindowManager.getKeyRepeatsEnabled"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 12, "method": "org.rdk.RDKWindowManager.getKeyRepeatsEnabled"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -793,7 +859,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 11, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 11,
+    "id": 12,
     "result": {
         "keyRepeat": true
     }
@@ -825,7 +891,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 12,
+    "id": 13,
     "method": "org.rdk.RDKWindowManager.getLastKeyInfo"
 }
 ```
@@ -834,7 +900,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 12, "method": "org.rdk.RDKWindowManager.getLastKeyInfo"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 13, "method": "org.rdk.RDKWindowManager.getLastKeyInfo"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -843,7 +909,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 12, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 12,
+    "id": 13,
     "result": {
         "keyCode": 0,
         "modifiers": 0,
@@ -858,7 +924,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 12, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 12,
+    "id": 13,
     "error": {
         "code": 2,
         "message": "No key press information is available."
@@ -893,7 +959,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 13,
+    "id": 14,
     "method": "org.rdk.RDKWindowManager.getScale",
     "params": {
         "clientId": ""
@@ -905,7 +971,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 13, "method": "org.rdk.RDKWindowManager.getScale", "params": {"clientId": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 14, "method": "org.rdk.RDKWindowManager.getScale", "params": {"clientId": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -914,7 +980,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 13, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 13,
+    "id": 14,
     "result": {
         "scaleX": 0.0,
         "scaleY": 0.0
@@ -928,7 +994,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 13, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 13,
+    "id": 14,
     "error": {
         "code": 1,
         "message": "Failed to get scale"
@@ -958,7 +1024,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 14,
+    "id": 15,
     "method": "org.rdk.RDKWindowManager.getScreenshot"
 }
 ```
@@ -967,7 +1033,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 14, "method": "org.rdk.RDKWindowManager.getScreenshot"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 15, "method": "org.rdk.RDKWindowManager.getScreenshot"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -976,7 +1042,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 14, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 14,
+    "id": 15,
     "result": null
 }
 ```
@@ -987,7 +1053,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 14, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 14,
+    "id": 15,
     "error": {
         "code": 1,
         "message": "on failure"
@@ -1021,7 +1087,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 15,
+    "id": 16,
     "method": "org.rdk.RDKWindowManager.getVisibility",
     "params": {
         "client": ""
@@ -1033,7 +1099,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 15, "method": "org.rdk.RDKWindowManager.getVisibility", "params": {"client": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 16, "method": "org.rdk.RDKWindowManager.getVisibility", "params": {"client": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1042,7 +1108,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 15, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 15,
+    "id": 16,
     "result": {
         "visible": true
     }
@@ -1075,7 +1141,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 16,
+    "id": 17,
     "method": "org.rdk.RDKWindowManager.getZOrder",
     "params": {
         "clientId": ""
@@ -1087,7 +1153,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 16, "method": "org.rdk.RDKWindowManager.getZOrder", "params": {"clientId": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 17, "method": "org.rdk.RDKWindowManager.getZOrder", "params": {"clientId": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1096,7 +1162,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 16, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 16,
+    "id": 17,
     "result": {
         "zOrder": 0
     }
@@ -1128,7 +1194,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 17,
+    "id": 18,
     "method": "org.rdk.RDKWindowManager.ignoreKeyInputs",
     "params": {
         "ignore": true
@@ -1140,7 +1206,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 17, "method": "org.rdk.RDKWindowManager.ignoreKeyInputs", "params": {"ignore": true}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 18, "method": "org.rdk.RDKWindowManager.ignoreKeyInputs", "params": {"ignore": true}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1149,7 +1215,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 17, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 17,
+    "id": 18,
     "result": null
 }
 ```
@@ -1180,7 +1246,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 18,
+    "id": 19,
     "method": "org.rdk.RDKWindowManager.injectKey",
     "params": {
         "keyCode": 0,
@@ -1193,7 +1259,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 18, "method": "org.rdk.RDKWindowManager.injectKey", "params": {"keyCode": 0, "modifiers": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 19, "method": "org.rdk.RDKWindowManager.injectKey", "params": {"keyCode": 0, "modifiers": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1202,7 +1268,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 18, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 18,
+    "id": 19,
     "result": null
 }
 ```
@@ -1233,7 +1299,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 19,
+    "id": 20,
     "method": "org.rdk.RDKWindowManager.keyRepeatConfig",
     "params": {
         "input": "",
@@ -1246,7 +1312,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 19, "method": "org.rdk.RDKWindowManager.keyRepeatConfig", "params": {"input": "", "keyConfig": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 20, "method": "org.rdk.RDKWindowManager.keyRepeatConfig", "params": {"input": "", "keyConfig": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1255,7 +1321,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 19, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 19,
+    "id": 20,
     "result": null
 }
 ```
@@ -1287,7 +1353,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 20,
+    "id": 21,
     "method": "org.rdk.RDKWindowManager.removeKeyIntercept",
     "params": {
         "clientId": "",
@@ -1301,7 +1367,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 20, "method": "org.rdk.RDKWindowManager.removeKeyIntercept", "params": {"clientId": "", "keyCode": 0, "modifiers": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 21, "method": "org.rdk.RDKWindowManager.removeKeyIntercept", "params": {"clientId": "", "keyCode": 0, "modifiers": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1310,7 +1376,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 20, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 20,
+    "id": 21,
     "result": null
 }
 ```
@@ -1321,7 +1387,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 20, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 20,
+    "id": 21,
     "error": {
         "code": 1,
         "message": "The intercept could not be removed due to an internal error."
@@ -1354,7 +1420,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 21,
+    "id": 22,
     "method": "org.rdk.RDKWindowManager.removeKeyListener",
     "params": {
         "keyListeners": ""
@@ -1366,7 +1432,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 21, "method": "org.rdk.RDKWindowManager.removeKeyListener", "params": {"keyListeners": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 22, "method": "org.rdk.RDKWindowManager.removeKeyListener", "params": {"keyListeners": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1375,7 +1441,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 21, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 21,
+    "id": 22,
     "result": null
 }
 ```
@@ -1402,7 +1468,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 22,
+    "id": 23,
     "method": "org.rdk.RDKWindowManager.resetInactivityTime"
 }
 ```
@@ -1411,7 +1477,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 22, "method": "org.rdk.RDKWindowManager.resetInactivityTime"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 23, "method": "org.rdk.RDKWindowManager.resetInactivityTime"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1420,7 +1486,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 22, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 22,
+    "id": 23,
     "result": null
 }
 ```
@@ -1451,7 +1517,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 23,
+    "id": 24,
     "method": "org.rdk.RDKWindowManager.setAlias",
     "params": {
         "clientId": "",
@@ -1464,7 +1530,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 23, "method": "org.rdk.RDKWindowManager.setAlias", "params": {"clientId": "", "alias": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 24, "method": "org.rdk.RDKWindowManager.setAlias", "params": {"clientId": "", "alias": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1473,7 +1539,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 23, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 23,
+    "id": 24,
     "result": null
 }
 ```
@@ -1484,7 +1550,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 23, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 23,
+    "id": 24,
     "error": {
         "code": 1,
         "message": "Operation failed"
@@ -1521,7 +1587,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 24,
+    "id": 25,
     "method": "org.rdk.RDKWindowManager.setBounds",
     "params": {
         "clientId": "",
@@ -1537,7 +1603,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 24, "method": "org.rdk.RDKWindowManager.setBounds", "params": {"clientId": "", "x": 0, "y": 0, "width": 0, "height": 0}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 25, "method": "org.rdk.RDKWindowManager.setBounds", "params": {"clientId": "", "x": 0, "y": 0, "width": 0, "height": 0}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1546,7 +1612,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 24, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 24,
+    "id": 25,
     "result": null
 }
 ```
@@ -1557,7 +1623,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 24, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 24,
+    "id": 25,
     "error": {
         "code": 1,
         "message": "Failed to set bounds"
@@ -1590,7 +1656,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 25,
+    "id": 26,
     "method": "org.rdk.RDKWindowManager.setFocus",
     "params": {
         "client": ""
@@ -1602,7 +1668,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 25, "method": "org.rdk.RDKWindowManager.setFocus", "params": {"client": ""}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 26, "method": "org.rdk.RDKWindowManager.setFocus", "params": {"client": ""}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1611,7 +1677,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 25, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 25,
+    "id": 26,
     "result": null
 }
 ```
@@ -1641,7 +1707,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 26,
+    "id": 27,
     "method": "org.rdk.RDKWindowManager.setInactivityInterval",
     "params": {
         "interval": 0
@@ -1653,7 +1719,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 26, "method": "org.rdk.RDKWindowManager.setInactivityInterval", "params": {"interval": 0}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 27, "method": "org.rdk.RDKWindowManager.setInactivityInterval", "params": {"interval": 0}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1662,7 +1728,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 26, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 26,
+    "id": 27,
     "result": null
 }
 ```
@@ -1694,7 +1760,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 27,
+    "id": 28,
     "method": "org.rdk.RDKWindowManager.setScale",
     "params": {
         "clientId": "",
@@ -1708,7 +1774,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 27, "method": "org.rdk.RDKWindowManager.setScale", "params": {"clientId": "", "scaleX": 0.0, "scaleY": 0.0}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 28, "method": "org.rdk.RDKWindowManager.setScale", "params": {"clientId": "", "scaleX": 0.0, "scaleY": 0.0}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1717,7 +1783,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 27, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 27,
+    "id": 28,
     "result": null
 }
 ```
@@ -1728,7 +1794,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 27, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 27,
+    "id": 28,
     "error": {
         "code": 1,
         "message": "Failed to set scale"
@@ -1762,7 +1828,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 28,
+    "id": 29,
     "method": "org.rdk.RDKWindowManager.setVisible",
     "params": {
         "client": "",
@@ -1775,7 +1841,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 28, "method": "org.rdk.RDKWindowManager.setVisible", "params": {"client": "", "visible": true}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 29, "method": "org.rdk.RDKWindowManager.setVisible", "params": {"client": "", "visible": true}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1784,7 +1850,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 28, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 28,
+    "id": 29,
     "result": null
 }
 ```
@@ -1815,7 +1881,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 29,
+    "id": 30,
     "method": "org.rdk.RDKWindowManager.setZOrder",
     "params": {
         "clientId": "",
@@ -1828,7 +1894,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 29, "method": "org.rdk.RDKWindowManager.setZOrder", "params": {"clientId": "", "zOrder": 0}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 30, "method": "org.rdk.RDKWindowManager.setZOrder", "params": {"clientId": "", "zOrder": 0}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1837,7 +1903,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 29, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 29,
+    "id": 30,
     "result": null
 }
 ```
@@ -1867,7 +1933,7 @@ None
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 30,
+    "id": 31,
     "method": "org.rdk.RDKWindowManager.showSplashScreen",
     "params": {
         "show": true
@@ -1879,7 +1945,7 @@ None
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 30, "method": "org.rdk.RDKWindowManager.showSplashScreen", "params": {"show": true}}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 31, "method": "org.rdk.RDKWindowManager.showSplashScreen", "params": {"show": true}}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1888,7 +1954,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 30, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 30,
+    "id": 31,
     "result": null
 }
 ```
@@ -1899,7 +1965,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 30, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 30,
+    "id": 31,
     "error": {
         "code": 1,
         "message": "Operation failed"
@@ -1929,7 +1995,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 31,
+    "id": 32,
     "method": "org.rdk.RDKWindowManager.startVncServer"
 }
 ```
@@ -1938,7 +2004,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 31, "method": "org.rdk.RDKWindowManager.startVncServer"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 32, "method": "org.rdk.RDKWindowManager.startVncServer"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1947,7 +2013,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 31, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 31,
+    "id": 32,
     "result": null
 }
 ```
@@ -1974,7 +2040,7 @@ This method takes no parameters.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 32,
+    "id": 33,
     "method": "org.rdk.RDKWindowManager.stopVncServer"
 }
 ```
@@ -1983,7 +2049,7 @@ This method takes no parameters.
 #### CURL Command
 
 ```curl
-curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 32, "method": "org.rdk.RDKWindowManager.stopVncServer"}' http://127.0.0.1:9998/jsonrpc
+curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 33, "method": "org.rdk.RDKWindowManager.stopVncServer"}' http://127.0.0.1:9998/jsonrpc
 ```
 
 
@@ -1992,7 +2058,7 @@ curl -H 'content-type:text/plain;' --data-binary '{"jsonrpc": "2.0", "id": 32, "
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 32,
+    "id": 33,
     "result": null
 }
 ```
@@ -2032,7 +2098,7 @@ Notifies when an application is blurred
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 33,
+    "id": 34,
     "method": "org.rdk.RDKWindowManager.onBlur",
     "params": {
         "clientId": ""
@@ -2056,7 +2122,7 @@ Notifies when an application is connected
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 34,
+    "id": 35,
     "method": "org.rdk.RDKWindowManager.onConnected",
     "params": {
         "clientId": ""
@@ -2080,7 +2146,7 @@ Notifies when an application is disconnected
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 35,
+    "id": 36,
     "method": "org.rdk.RDKWindowManager.onDisconnected",
     "params": {
         "clientId": ""
@@ -2104,7 +2170,7 @@ Notifies when an application is in focus
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 36,
+    "id": 37,
     "method": "org.rdk.RDKWindowManager.onFocus",
     "params": {
         "clientId": ""
@@ -2128,7 +2194,7 @@ Notifies when an application is hidden
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 37,
+    "id": 38,
     "method": "org.rdk.RDKWindowManager.onHidden",
     "params": {
         "clientId": ""
@@ -2152,7 +2218,7 @@ Posting the client for first frame ready.
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 38,
+    "id": 39,
     "method": "org.rdk.RDKWindowManager.onReady",
     "params": {
         "clientId": ""
@@ -2177,7 +2243,7 @@ Notifies when a screenshot capture is complete
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 39,
+    "id": 40,
     "method": "org.rdk.RDKWindowManager.onScreenshotComplete",
     "params": {
         "success": true,
@@ -2202,7 +2268,7 @@ Posting the client is inactive state
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 40,
+    "id": 41,
     "method": "org.rdk.RDKWindowManager.onUserInactivity",
     "params": {
         "minutes": 0.0
@@ -2226,7 +2292,7 @@ Notifies when an application is visible
 ```json
 {
     "jsonrpc": "2.0",
-    "id": 41,
+    "id": 42,
     "method": "org.rdk.RDKWindowManager.onVisible",
     "params": {
         "clientId": ""
