@@ -202,6 +202,7 @@ struct IAccessorOCDM : virtual public Core::IUnknown {
     virtual OCDM_RESULT InitLibrary(const string& keySystem) const = 0;
     virtual OCDM_RESULT ProcessLicense(const string& keySystem, uint32_t version, uint8_t* session /* @in @length:session_bytes */, uint32_t session_bytes, const uint8_t* licenseData /* @in @length:licenseDataSize */, uint32_t licenseDataSize, uint8_t *cryptoId /* @inout @length:cryptoId_bytes */, uint32_t cryptoId_bytes) const = 0;
     virtual OCDM_RESULT DestroyCryptor(const string& keySystem, uint32_t version, uint64_t cryptoId) const = 0;
+    virtual OCDM_RESULT GetLibraryVersion(const string& keySystem, uint8_t* versionOut /* @out @length:versionOutSize */, uint32_t versionOutSize) const = 0;
 
 
 
